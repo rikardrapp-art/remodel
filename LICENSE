@@ -1,0 +1,30 @@
+Re:Model
+Copyright (c) 2026 Rikard Rapp. All rights reserved for Re:Model's own parts.
+
+Re:Model's own parts are everything Rikard added on top of the projects below:
+the Euclid generator, REMIX, THIN, Merge tracks, Bass cut, the keyboard scale,
+the Samples port, the overlays and shortcut cards, and the texts of this site.
+
+You may:
+  - download Re:Model, install it on your own Model:Cycles or Model:Samples and
+    use it, also for music you sell or perform;
+  - link to this site and print the overlays for your own machines.
+
+You may not, without Rikard's written permission:
+  - copy, modify or redistribute Re:Model's own parts, or put them into
+    another firmware or package.
+
+Just ask: permission is usually given. Re:Model is meant to stay one
+integrated whole, so ask before taking a part of it somewhere else.
+
+Parts from others keep their own licences and may be used under them:
+  - model27 by durchgemacht, Modded-Cycles by 18nelli18 and its contributors
+    (MIT, LICENSE-model27-MIT.txt);
+  - the builder and flasher scripts (MIT; js/LICENSE-*.txt);
+  - Open303 by Robin Schmidt, drumkilla's tweaks and mtlib, and the others
+    listed in THIRD-PARTY-NOTICES.md (MIT).
+
+Re:Model is unofficial and not affiliated with or endorsed by Elektron. It
+contains no Elektron firmware: the site builds it in your browser from your own
+copy of the official OS. Use at your own risk; the official OS can always be
+flashed back. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

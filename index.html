@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re:Model</title>
+<meta name="description" content="Free mods for the Elektron Model:Cycles and Model:Samples, built in your browser from your own official OS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f2;--card:#ffffff;--ink:#17171a;--mute:#5d5d66;--line:#e2e0da;--accent:#e2582b;--accent-ink:#ffffff;--ok:#1f7a45;--err:#b4271b;--code:#efede7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121214;--card:#1b1b1f;--ink:#f1f0ec;--mute:#a3a2ab;--line:#2c2c33;--accent:#f06a3c;--accent-ink:#141414;--ok:#4cc27e;--err:#ff7b6b;--code:#232329}}
+:root[data-theme="dark"]{--bg:#121214;--card:#1b1b1f;--ink:#f1f0ec;--mute:#a3a2ab;--line:#2c2c33;--accent:#f06a3c;--accent-ink:#141414;--ok:#4cc27e;--err:#ff7b6b;--code:#232329}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+.logo{font-weight:800;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+nav ul{list-style:none;display:flex;gap:20px;margin:0;padding:0;font-size:14px;font-weight:600}
+nav ul a{text-decoration:none;color:var(--mute)}nav ul a:hover{color:var(--ink)}
+header{padding:72px 0 48px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;letter-spacing:-.03em;margin:0 0 18px;font-weight:800;max-width:14ch}
+.lead{font-size:clamp(17px,2.2vw,20px);color:var(--mute);max-width:56ch;margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,3.5vw,34px);letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
+.sub{color:var(--mute);margin:0 0 28px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+.card h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em}
+.card.hero{grid-column:1/-1;border:2px solid var(--accent)}.card.hero h3{font-size:24px}.card.hero p{font-size:16px;color:var(--ink)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:6px}.duo h4{margin:0 0 4px;font-size:18px}
+.duo p{margin:0}.together{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+@media (max-width:700px){.duo{grid-template-columns:1fr;gap:14px}}
+.card p{margin:0;color:var(--mute);font-size:14.5px}
+.by{margin-top:10px;font-size:12px;color:var(--mute);font-weight:600}.by:before{content:"by ";font-weight:400}
+.small{margin:4px 0 0;padding-left:18px;color:var(--mute);font-size:14px}.small li{margin:3px 0}.by-i{font-size:11.5px;font-weight:600;opacity:.8;white-space:nowrap}.by-i:before{content:"· "}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+kbd{font:700 11.5px/1 Inter,sans-serif;border:1px solid var(--ink);border-radius:4px;padding:2px 5px;white-space:nowrap}
+.steps{counter-reset:s;display:grid;gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;grid-template-columns:36px 1fr;gap:14px}
+.step:before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800}
+.step h3{margin:4px 0 6px;font-size:17px}
+.step p{margin:0 0 10px;color:var(--mute);font-size:14.5px}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--ink);padding:10px 16px;font:700 14px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--mute);cursor:pointer;font-size:14.5px}
+.drop.over{border-color:var(--accent);color:var(--ink)}
+.status{font-size:14px;margin-top:10px;min-height:1.4em}
+.status.ok{color:var(--ok)}.status.err{color:var(--err)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:12px;display:none}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p,details li{color:var(--mute);font-size:14.5px}
+.warn{background:color-mix(in srgb,var(--accent) 12%,var(--card));border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:12px;padding:14px 18px;font-size:14.5px;margin-bottom:22px}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}
+@media (max-width:640px){nav ul{display:none}header{padding:48px 0 32px}section{padding:44px 0}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="#"><span class="dot"></span><span class="name">Re:Model</span></a>
+<ul><li><a href="#idea">The idea</a></li><li><a href="#features">What's new</a></li><li><a href="guide.html">Manual</a></li><li><a href="#downloads">Downloads</a></li><li><a href="#install">Install</a></li><li><a href="#help">Help</a></li></ul>
+</div></nav>
+
+<header><div class="wrap">
+<h1>Your Model:Cycles and Model:Samples, only more so.</h1>
+<p class="lead">Free mods for both machines. At the centre: Euclid and REMIX, a generator and a remixer that work together. Around them: a scale keyboard, arpeggiator, sidechain duck, bass cut, new sounds and more.</p>
+<div class="btns"><a class="btn primary" href="#install">Install</a><a class="btn" href="#features">See what's new</a></div>
+<p class="note"><b>Beta 0.9</b>: tested on both machines, with a few <a href="#help">known issues</a>. Cycles version built on <a href="https://nicolai-creates.github.io/model27/">model27</a> by durchgemacht. Not affiliated with Elektron.</p>
+</div></header>
+
+<section id="idea"><div class="wrap">
+<h2>The idea</h2>
+<p class="sub">The machines are fast, immediate and fun because they are simple. Re:Model keeps that, and builds on it with new sounds and faster, smarter features.</p>
+<div class="grid">
+<div class="card"><h3>The original workflow, carefully extended</h3><p>Nothing you know is moved or replaced. Every feature is crafted and fine-tuned to follow the original thinking: a held key and a knob, a combo you already half know. Old patterns play as before, and anything can be switched off in SETTINGS.</p></div>
+<div class="card"><h3>No lag, ever</h3><p>Nothing costs more processor than the stock machines, and most features cost nothing until used. Anything that could make the machine slower or less stable is left out.</p></div>
+
+<div class="card"><h3>No samples on the Cycles</h3><p>Sample playback will not be added to the Cycles. In our experience it costs smoothness, and the Cycles was designed around its synth engines. For samples, the Model:Samples is the natural partner, made for exactly that, and Re:Model gives it all the same features.</p></div>
+<div class="card"><h3>One new machine, no more</h3><p>One machine is added to the Cycles: ACID for bass, next to the stock drum and tonal machines. Nothing is added that would make the Cycles heavier on the processor than the original.</p></div>
+</div>
+</div></section>
+
+<section id="features"><div class="wrap">
+<h2>What's new</h2>
+<p class="sub">Everything the mod adds, ours and what we build on, with Euclid and REMIX at the centre. The same on both machines unless it says otherwise. How to use each one is in the <a href="guide.html">manual</a>, and every key combo is on the shortcut card.</p>
+<div class="grid">
+<div class="card hero"><div class="tag">At the heart of Re:Model</div><h3>Euclid + REMIX</h3>
+<div class="duo">
+<div><h4>Euclid</h4><p>A Euclidean generator that works with your own trigs: short motifs repeated with variation, scales and chord progressions, accents and slides per page or per motif, live recording and an ACID mode for 303 lines.</p></div>
+<div><h4>REMIX</h4><p>Four knobs that reorder, roll, fill or thin any track live, in sixteen variants for drums and synths. Your steps stay untouched, and it is saved with the pattern.</p></div>
+</div>
+<p class="together"><b>Generate, remix, print.</b> REMIX works on what Euclid plays, and PRINT keeps what you hear as the next starting point.</p>
+<div class="by">Rikard</div></div>
+<div class="card"><div class="tag">Keyboard</div><h3>Scale keyboard</h3><p>The keys play in a scale and root, shared with Euclid, including SUB (undertones) and CHORD (for chord samples). The key of the playing note lights.</p><div class="by">Rikard</div></div>
+<div class="card"><div class="tag">Keyboard</div><h3>Transpose</h3><p>Move the keys by octaves, or jump a track by fourths and fifths, with MACHINES held.</p><div class="by">model27 · durchgemacht</div></div>
+<div class="card"><div class="tag">Keyboard</div><h3>Arpeggiator</h3><p>Hold notes and RETRIG for an arp, recorded step by step in live recording.</p><div class="by">Modded Cycles · 18nelli18 · recording Rikard</div></div>
+<div class="card"><div class="tag">Mix</div><h3>Sidechain duck</h3><p>A track or an external MIDI note ducks the other tracks and the effects, with its own depth per track. Saved per pattern.</p><div class="by">Rikard</div></div>
+<div class="card"><div class="tag">Mix</div><h3>Bass cut</h3><p>A low cut per track, 50 to 450 Hz, on MACHINES + SWEEP. Takes the bass out of up to two tracks without touching their sound. Saved with the pattern.</p><div class="by">Rikard</div></div>
+<div class="card"><div class="tag">Sound</div><h3>ACID (Cycles)</h3><p>A 303 bass voice with real accent and slide.</p><div class="by">Rikard · Open303</div></div>
+<div class="card"><div class="tag">Sound</div><h3>Browser audition (Samples)</h3><p>Hold the pad on a sample while you browse and hear it in the groove.</p><div class="by">Rikard</div></div>
+<div class="card"><div class="tag">Recording</div><h3>Smart new trigs</h3><p>New trigs take the last note and velocity you played.</p><div class="by">Rikard</div></div>
+<div class="card"><div class="tag">Recording</div><h3>Live erase</h3><p>RETURN + TRACK erases a track as the playhead passes.</p><div class="by">Rikard</div></div>
+<div class="card"><div class="tag">Editing</div><h3>Multi-select</h3><p>Hold a step and tap others to edit or p-lock them together.</p><div class="by">Rikard</div></div>
+<div class="card"><div class="tag">Editing</div><h3>Merge tracks</h3><p>PAGE + a pad copies that track's trigs, with its sound, into the active track.</p><div class="by">Rikard</div></div>
+<div class="card"><div class="tag">Editing</div><h3>Double length</h3><p>MACHINES + PAGE doubles the pattern with its steps.</p><div class="by">Rikard</div></div>
+<div class="card"><div class="tag">Playing</div><h3>Silent track select</h3><p>Pads select a track without playing it.</p><div class="by">Rikard</div></div>
+<div class="card"><div class="tag">MIDI</div><h3>Fine MIDI</h3><p>Pitch and LFO speed over 14-bit MIDI, and Control All sends MIDI for every track.</p><div class="by">Rikard</div></div>
+<div class="card"><div class="tag">More</div><h3>Other fixes</h3><ul class="small"><li>Trigless trigs shown dimmed on the step keys <span class="by-i">djd_oz</span></li><li>Trig preview: stopped, hold a step and press PAGE to hear it with its locks <span class="by-i">drumkilla</span></li>
+<li>Control All Config: TRACK + TRIG 1–6 takes tracks out of Control All <span class="by-i">durchgemacht</span></li>
+<li>Pad velocity curves: LIN, MID or SOFT <span class="by-i">Rikard</span></li>
+<li>KeepNote: the pads play the last note you played on the keys <span class="by-i">Rikard</span></li>
+<li>Long names in the browser scroll so you can read them <span class="by-i">Rikard, after drumkilla</span></li>
+<li>FILL sent and received as CC 118 <span class="by-i">Rikard</span></li>
+<li>Clean PC: every pattern change reloads the pattern from the saved project, not from what was changed since in memory <span class="by-i">Rikard</span></li>
+<li>MIDI Stop really stops instead of pausing <span class="by-i">Rikard</span></li>
+<li>A SETTINGS page switches each mod on or off <span class="by-i">Rikard</span></li>
+<li>CPU page: the sound's processor use (Cycles) <span class="by-i">durchgemacht</span></li>
+<li>Nothing added is heavier on the processor than the stock machines <span class="by-i">Rikard</span></li>
+<li>Many small bug and workflow fixes <span class="by-i">Rikard</span></li></ul></div>
+</div>
+<p style="margin-top:22px"><a class="btn" href="guide.html">Read the manual</a></p>
+</div></section>
+
+<section id="downloads"><div class="wrap">
+<h2>Downloads</h2>
+<p class="sub">Print at 100 % (actual size) and check the 100 mm line on the page. Cut along the thin dark lines; the overlay goes over the panel, the strip above it.</p>
+<div class="grid">
+<div class="card"><h3>Model:Cycles overlay + shortcut card</h3><p>The panel overlay (249.4 × 132.6 mm), with the original labels and ours, and the shortcut strip (249.4 × 32 mm) with every key combo. One A4 page, PDF.</p><p style="margin-top:10px"><a class="btn" href="downloads/ReModel_cycles_print_A4.pdf" download>Download PDF</a></p></div>
+<div class="card"><h3>Model:Samples overlay + shortcut card</h3><p>The same for the Model:Samples. One A4 page, PDF.</p><p style="margin-top:10px"><a class="btn" href="downloads/ReModel_samples_print_A4.pdf" download>Download PDF</a></p></div>
+</div>
+</div></section>
+
+<section id="install"><div class="wrap">
+<h2>Install</h2>
+<p class="sub">About two minutes. You need Chrome, Edge or Opera on a computer (Web MIDI), a USB cable and the official OS 1.13 file for your machine.</p>
+<div class="warn"><b>At your own risk.</b> This is unofficial firmware. Back up your projects first. You can always go back by flashing the official OS from elektron.se.</div>
+<div class="steps">
+
+<div class="step"><div>
+<h3>Choose your machine</h3>
+<div class="seg" role="group" aria-label="Machine"><button id="m-cycles" aria-pressed="true">Model:Cycles</button><button id="m-samples" aria-pressed="false">Model:Samples</button></div>
+</div></div>
+
+<div class="step"><div>
+<h3>Get the official OS file</h3>
+<p>Download OS 1.13 for your machine from Elektron (unzip it if it comes zipped). You need the official <code>.syx</code> file.</p>
+<a class="btn" id="dl-link" href="https://www.elektron.se/download-support-model-cycles" target="_blank" rel="noopener">Elektron downloads</a>
+</div></div>
+
+<div class="step"><div>
+<h3>Build your firmware</h3>
+<p>Drop the file here. It is checked and patched on your computer; nothing is uploaded.</p>
+<label class="drop" id="drop"><input type="file" id="file" accept=".syx" hidden><span id="drop-text">Drop the official <b>.syx</b> here, or click to choose it</span></label>
+<div class="status" id="build-status"></div>
+</div></div>
+
+<div class="step"><div>
+<h3>Send it to the machine</h3>
+<p>Connect the machine by USB and turn it on, then press Flash. The machine asks you to confirm on its screen. Or download the file and send it with Elektron Transfer.</p>
+<div class="row"><button class="btn primary" id="flash" disabled>Flash over USB</button><button class="btn" id="save" disabled>Download .syx</button></div>
+<div class="bar" id="bar"><i></i></div>
+<div class="status" id="flash-status"></div>
+</div></div>
+
+</div>
+</div></section>
+
+<section id="help"><div class="wrap">
+<h2>Help</h2>
+<details><summary>"This is not the official OS 1.13"</summary><p>The page only accepts the unmodified 1.13 file from Elektron, for the machine you picked. A file that has been modded or renamed from another version is refused, so nothing wrong can be built.</p></details>
+<details><summary>The browser doesn't find the machine</summary><p>Use Chrome, Edge or Opera on a computer and allow MIDI with SysEx when asked. Close Elektron Transfer, Overbridge and your DAW so the port is free, then try another USB cable or port.</p></details>
+<details><summary>The update stopped halfway</summary><p>Turn the machine off and on. If it doesn't start, hold FUNC while turning it on, choose OS UPGRADE and send the official OS (or this one) again with Elektron Transfer or a SysEx tool through the MIDI IN port.</p></details>
+<details><summary>Known issues</summary><ul><li>Now and then the swing stops working on every track while playing. STOP and PLAY bring it back.</li><li>Left switched on and idle for hours, a machine has frozen a few times. Turn it off and on; nothing is lost.</li></ul></details>
+<details><summary>How do I go back?</summary><p>Flash the official OS file from Elektron the usual way. Your projects stay on the machine, but keep a backup anyway.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+<p><b class="name">Re:Model</b> by Rikard. The Cycles version builds on <a href="https://nicolai-creates.github.io/model27/">model27</a> by durchgemacht (MIT) and the mods it collects: the arpeggiator from 18nelli18's Modded Cycles, trig preview by drumkilla, dimmed trigless trigs by djd_oz; ACID uses Open303 (MIT). The builder and flasher come from model27, after drumkilla's mtlib and Elektroid's protocol notes. See the licenses in the repository: Re:Model's own parts are free to use on your machines, ask before reusing them elsewhere (<a href="LICENSE">LICENSE</a>).</p>
+<p>Made in Sweden, like the machines themselves.</p>
+<p>Not affiliated with or endorsed by Elektron. Model:Cycles and Model:Samples are trademarks of Elektron Music Machines.</p>
+</div></footer>
+
+<script src="js/builder.js"></script>
+<script src="js/flasher.js"></script>
+<script src="js/riko-build.js"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const MACHINES = {
+    cycles: { patch: "patches/cycles.json", name: "Model:Cycles", dl: "https://www.elektron.se/download-support-model-cycles" },
+    samples: { patch: "patches/samples.json", name: "Model:Samples", dl: "https://www.elektron.se/download-support-model-samples" },
+  };
+  let machine = "cycles", built = null, patches = {}, busy = false;
+
+  function status(el, text, kind) { el.textContent = text; el.className = "status" + (kind ? " " + kind : ""); }
+  function pick(m) {
+    machine = m; built = null;
+    $("m-cycles").setAttribute("aria-pressed", m === "cycles");
+    $("m-samples").setAttribute("aria-pressed", m === "samples");
+    $("dl-link").href = MACHINES[m].dl;
+    $("flash").disabled = $("save").disabled = true;
+    status($("build-status"), ""); status($("flash-status"), "");
+    $("drop-text").innerHTML = "Drop the official <b>" + MACHINES[m].name + " OS 1.13 .syx</b> here, or click to choose it";
+  }
+  $("m-cycles").onclick = () => pick("cycles");
+  $("m-samples").onclick = () => pick("samples");
+
+  async function patchFor(m) {
+    if (!patches[m]) {
+      const r = await fetch(MACHINES[m].patch);
+      if (!r.ok) throw new Error("Could not load the mod data. Check your connection and reload.");
+      patches[m] = await r.json();
+    }
+    return patches[m];
+  }
+
+  async function onFile(file) {
+    if (!file) return;
+    built = null; $("flash").disabled = $("save").disabled = true;
+    status($("build-status"), "Building…");
+    try {
+      const raw = new Uint8Array(await file.arrayBuffer());
+      const patch = await patchFor(machine);
+      await new Promise((r) => setTimeout(r, 20));
+      const r = window.RikoBuild.buildRiko(raw, patch);
+      built = { raw: r.raw, name: (machine === "cycles" ? "ReModel_Cycles_" : "ReModel_Samples_") + patch.version + ".syx" };
+      status($("build-status"), "Ready: " + built.name + " (checked against the build tested on the machine).", "ok");
+      $("save").disabled = false;
+      $("flash").disabled = !navigator.requestMIDIAccess;
+      if (!navigator.requestMIDIAccess) status($("flash-status"), "This browser has no Web MIDI. Download the file and use Elektron Transfer, or open the page in Chrome or Edge.");
+    } catch (e) {
+      status($("build-status"), e.message || String(e), "err");
+    }
+  }
+  const drop = $("drop");
+  $("file").onchange = (e) => { onFile(e.target.files[0]); e.target.value = ""; };
+  drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
+  drop.ondragleave = () => drop.classList.remove("over");
+  drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("over"); onFile(e.dataTransfer.files[0]); };
+
+  $("save").onclick = () => {
+    if (!built) return;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([built.raw], { type: "application/octet-stream" }));
+    a.download = built.name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  };
+
+  $("flash").onclick = async () => {
+    if (!built || busy) return;
+    const F = window.MCFlasher, st = $("flash-status"), bar = $("bar");
+    busy = true; $("flash").disabled = true;
+    let session = null;
+    try {
+      status(st, "Looking for the machine…");
+      const midi = await navigator.requestMIDIAccess({ sysex: true });
+      const ins = [...midi.inputs.values()], outs = [...midi.outputs.values()];
+      const want = MACHINES[machine].name.replace("Model:", "").toLowerCase();
+      const inp = ins.find((p) => p.name.toLowerCase().includes(want)) || ins.find((p) => /elektron|model/i.test(p.name));
+      const out = outs.find((p) => p.name.toLowerCase().includes(want)) || outs.find((p) => /elektron|model/i.test(p.name));
+      if (!inp || !out) throw new Error("No " + MACHINES[machine].name + " found. Connect it by USB, turn it on and close other music apps.");
+      session = await F.xferOpen(inp, out);
+      const info = await F.xferIdentify(session);
+      if (info.device !== MACHINES[machine].name) throw new Error("The connected machine is " + (info.device || "another device") + ", not a " + MACHINES[machine].name + ".");
+      bar.style.display = "block";
+      status(st, "Sending… keep the cable in and the page open.");
+      await F.upgradeFast(session, built.raw, { onProgress: (d, t) => { bar.firstChild.style.width = (100 * d / t).toFixed(1) + "%"; } });
+      status(st, "Sent. Confirm the update on the machine's screen and wait until it restarts.", "ok");
+    } catch (e) {
+      status(st, (e && e.message) || String(e), "err");
+    } finally {
+      if (session) session.close();
+      busy = false; $("flash").disabled = !built;
+    }
+  };
+})();
+</script>
+</body>
+</html>

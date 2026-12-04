@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re:Model Manual</title>
+<meta name="description" content="The manual for Re:Model on the Elektron Model:Cycles and Model:Samples: every added function and how to use it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f2;--card:#ffffff;--ink:#17171a;--mute:#5d5d66;--line:#e2e0da;--accent:#e2582b;--accent-ink:#ffffff;--code:#efede7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121214;--card:#1b1b1f;--ink:#f1f0ec;--mute:#a3a2ab;--line:#2c2c33;--accent:#f06a3c;--accent-ink:#141414;--code:#232329}}
+:root[data-theme="dark"]{--bg:#121214;--card:#1b1b1f;--ink:#f1f0ec;--mute:#a3a2ab;--line:#2c2c33;--accent:#f06a3c;--accent-ink:#141414;--code:#232329}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:800;text-decoration:none;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+nav.top a.back{font-size:14px;font-weight:600;color:var(--mute);text-decoration:none}
+.layout{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px}
+aside{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding:28px 0;font-size:14px}
+aside ol{list-style:none;margin:0;padding:0}
+aside li{margin:2px 0}
+aside a{text-decoration:none;color:var(--mute);display:block;padding:3px 0}
+aside a:hover{color:var(--ink)}
+aside ol ol{padding-left:12px;font-size:13px}
+main{padding:40px 0 80px;min-width:0;max-width:760px}
+h1{font-size:clamp(32px,5vw,46px);letter-spacing:-.03em;line-height:1.1;margin:0 0 12px;font-weight:800}
+h2{font-size:26px;letter-spacing:-.02em;margin:56px 0 10px;padding-top:20px;border-top:1px solid var(--line);font-weight:800}
+h3{font-size:18px;margin:30px 0 6px;letter-spacing:-.01em}
+p{margin:0 0 12px}
+.lead{color:var(--mute);font-size:18px}
+kbd{font:700 12px/1 Inter,sans-serif;border:1px solid var(--ink);border-radius:4px;padding:2px 5px;white-space:nowrap;background:var(--card)}
+.only{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:3px}
+.by{font-size:13px;color:var(--mute);margin-top:-2px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:14.5px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+table>tbody,table>thead{display:table;width:100%}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap;font-weight:600}
+.tip{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:10px 14px;font-size:14.5px;margin:10px 0 16px}
+ul{padding-left:20px;margin:0 0 12px}li{margin:3px 0}
+@media (max-width:860px){.layout{grid-template-columns:1fr;gap:0}aside{position:static;max-height:none;border-bottom:1px solid var(--line);padding:20px 0}main{padding-top:24px}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="in"><a class="logo" href="index.html"><span class="dot"></span>Re:Model</a><a class="back" href="index.html#install">Install →</a></div></nav>
+<div class="layout">
+<aside><ol>
+<li><a href="#start">Getting started</a></li>
+<li><a href="#settings">Settings page</a></li>
+<li><a href="#keyboard">Keyboard</a><ol><li><a href="#scale">Scale and root</a></li><li><a href="#transpose">Transpose</a></li><li><a href="#keyleds">Key lights</a></li><li><a href="#pads">Pads</a></li></ol></li>
+<li><a href="#euclid">Euclid</a><ol><li><a href="#eu-knobs">Knobs</a></li><li><a href="#eu-keys">Keys</a></li><li><a href="#eu-rec">Live recording</a></li><li><a href="#eu-acid">ACID mode</a></li></ol></li>
+<li><a href="#seq">Sequencer</a><ol><li><a href="#thin">THIN</a></li><li><a href="#arp">Arpeggiator</a></li><li><a href="#newtrigs">Smart new trigs</a></li><li><a href="#erase">Live erase</a></li><li><a href="#remix">REMIX</a></li><li><a href="#multisel">Multi-select</a></li><li><a href="#merge">Merge tracks</a></li><li><a href="#double">Double length</a></li><li><a href="#preview">Trig preview</a></li></ol></li>
+<li><a href="#sound">Sound</a><ol><li><a href="#basscut">Bass cut</a></li><li><a href="#acid">ACID</a></li><li><a href="#audition">Browser audition</a></li></ol></li>
+<li><a href="#duck">Sidechain duck</a></li>
+<li><a href="#tracks">Tracks</a><ol><li><a href="#silent">Quick track select</a></li><li><a href="#cac">Control All Config</a></li></ol></li>
+<li><a href="#midi">MIDI</a></li>
+<li><a href="#other">Other fixes</a></li>
+<li><a href="#credits">Credits</a></li>
+</ol></aside>
+
+<main>
+<h1>Re:Model manual</h1>
+<p class="lead">Every function Re:Model adds to the Model:Cycles and the Model:Samples, and how to use it. Everything not described here works as in Elektron's manual.</p>
+
+<h2 id="start">Getting started</h2>
+<p>Re:Model has the same functions on both machines; only the sound engine differs. A function that exists on one machine only is marked <span class="only">Cycles</span> or <span class="only">Samples</span>.</p>
+<p><b>How combos are written.</b> <kbd>MACHINES</kbd> + <kbd>PAGE</kbd> means: hold the first key, then press the second. <kbd>RETRIG</kbd> + DECAY means: hold RETRIG and turn the DECAY knob.</p>
+<p><b>Knobs show first.</b> On every function Re:Model adds, the first click of a knob only shows its current value in a popup. Keep turning and the value changes. Turn fast and it moves in bigger steps.</p>
+<p><b>Saved where?</b> Each section says what is saved with the pattern, with the sound or with the machine's settings. Patterns made on the stock OS play as before: everything new starts off.</p>
+<div class="tip">Keep the shortcut card near the machine while you learn. Every combo in this manual is on it.</div>
+
+<h2 id="settings">Settings page</h2>
+<p>Re:Model adds rows at the end of the <kbd>SETTINGS</kbd> list. Press a row (or turn right) to switch it on, turn left to switch it off. The choices are saved with the machine's settings and stay after power-off. Switched off, a function behaves exactly as the stock OS.</p>
+<table><thead><tr><th>Row</th><th>What it switches</th><th>Default</th></tr></thead><tbody>
+<tr><td>Thin</td><td><a href="#thin">THIN</a> (ROLL below 0). Off: ROLL below 0 does nothing.</td><td>On</td></tr>
+<tr><td>FineMIDI</td><td><a href="#midi">14-bit MIDI</a> out for PITCH and LFO speed.</td><td>On</td></tr>
+<tr><td>Quick</td><td><a href="#silent">Quick track select</a>. Also <kbd>SETTINGS</kbd> + <kbd>STOP</kbd>.</td><td>On</td></tr>
+<tr><td>Clean PC</td><td>Pattern changes reload the saved pattern (<a href="#midi">MIDI</a>).</td><td>Off</td></tr>
+<tr><td>CtrlCfg</td><td><a href="#cac">Control All Config</a>. Off: TRACK's lights and keys as stock, every track follows Control All.</td><td>On</td></tr>
+<tr><td>MIDIstop</td><td>MIDI Stop stops instead of pausing.</td><td>On</td></tr>
+<tr><td>PadCurve</td><td>The pads' velocity curve: LIN (stock), MID or SOFT. See <a href="#pads">Pads</a>.</td><td>LIN</td></tr>
+<tr><td>KeepNote</td><td>A pad plays the last note you played on the keys. See <a href="#pads">Pads</a>. The switch is kept after power-off; the note you played is not.</td><td>Off</td></tr>
+<tr><td>Audition</td><td><a href="#audition">Browser audition</a>. <span class="only">Samples</span></td><td>On</td></tr>
+<tr><td>SaveMsg</td><td>After a save, the machine sends a short SysEx message so a computer app knows something was saved: <code>F0 7D 52 4D 01 tt nn F7</code>. tt is 00 for a pattern saved into the project, 01 for the project, 02 for a pattern saved to the temp area (FUNC + SETTINGS). nn is the pattern number, 0&ndash;95 (00 for the project). It goes out on the MIDI OUT PORT setting's ports.</td><td>On</td></tr>
+</tbody></table>
+<p>On the Model:Cycles the list also ends with <b>CPU</b>, a page that shows how much of the processor the sound uses, the peak since you opened it, and the share of the track filters. RETURN closes it.</p>
+
+<h2 id="keyboard">Keyboard</h2>
+<h3 id="scale">Scale and root</h3>
+<p>The TRIG keys in keyboard mode play in a scale with a root note. The scale and root are saved with the pattern and shared with <a href="#euclid">Euclid</a>.</p>
+<table><tbody>
+<tr><td><kbd>MACHINES</kbd> + PITCH</td><td>Scale: CHROMATIC (stock), MAJOR, MINOR, DORIAN, PHRYGIAN, MIXOLYDIAN, HARM MINOR, MAJ PENTA, MIN PENTA, BLUES, SUB (undertones), CHORD.</td></tr>
+<tr><td><kbd>FUNC</kbd> + <kbd>MACHINES</kbd> + PITCH</td><td>Root note with octave, one semitone a click.</td></tr>
+</tbody></table>
+<p><b>CHORD</b> is for chord samples: a sample of a whole chord can only move to the root, the fourth and the fifth (0, +5, +7 semitones, and their octaves) and stay in the key: for a minor chord that is i, iv and v (Em, Am, Bm), for a major one I, IV and V. Other steps of a scale move the whole chord out of the key. On the Samples the root C plays a sample as it was recorded.</p>
+<p>In <a href="#euclid">Euclid</a>, changing the scale or root moves the notes you set by hand along with it: turn only the root and a written track is transposed. Outside Euclid the scale and root only change what the keys play.</p>
+<h3 id="transpose">Transpose</h3>
+<div class="by">From model27 by durchgemacht</div>
+<p>In keyboard mode, hold <kbd>MACHINES</kbd>:</p>
+<table><tbody>
+<tr><td><kbd>TRIG 15</kbd> / <kbd>TRIG 16</kbd></td><td>Move the keys one octave down or up (two at most each way).</td></tr>
+<tr><td><kbd>TRIG 8</kbd> <kbd>9</kbd> <kbd>11</kbd> <kbd>12</kbd></td><td>Jump the active track −7, −5, +5 or +7 semitones at once, on the note that plays. Cleared when the pattern changes.</td></tr>
+</tbody></table>
+<p>The keys light dimmed or half to show the current octave and jump.</p>
+<h3 id="keyleds">Key lights</h3>
+<p>In keyboard mode and live recording, the key of the note the active track plays lights from note on to note off, so you can see the melody as it plays. A note below the keys makes TRIG 1 blink fast; a note above them makes TRIG 16 blink.</p>
+<h3 id="pads">Pads</h3>
+<p><b>PadCurve</b> (SETTINGS) bends the pads' pressure into velocity. LIN is the stock response. MID and SOFT give a higher velocity for a lighter hit, so you don't have to hit so hard.</p>
+<p><b>KeepNote</b> (SETTINGS): a pad plays the last note you played on the TRIG keys instead of the track's NOTE, and live recording records that note. Handy for playing a bass line note on the pad after picking it on the keys.</p>
+
+<h2 id="euclid">Euclid</h2>
+<p>Euclid turns a track into a generator. It spreads trigs evenly over the track (a Euclidean rhythm), gives them notes from the pattern's scale, and lets you reshape everything with the knobs while it plays. The trigs you set by hand stay and keep their p-locks, conditions and micro timing; Euclid works around them.</p>
+<table><tbody>
+<tr><td><kbd>MACHINES</kbd> + <kbd>RECORD</kbd></td><td>Euclid on for the active track. GRID RECORDING turns on and RECORD's light beats.</td></tr>
+<tr><td><kbd>RECORD</kbd></td><td>Leave to GRID RECORDING with the steps as they are.</td></tr>
+<tr><td><kbd>MACHINES</kbd> + <kbd>RECORD</kbd> again</td><td>Euclid off, the steps as they are.</td></tr>
+</tbody></table>
+<p>Choose another track while in Euclid and the mode follows. Each track remembers its own knobs.</p>
+
+<h3 id="eu-knobs">Knobs</h3>
+<p>Euclid builds a short <b>motif</b> and repeats it over the track, so a long pattern stays one musical idea. Each knob has a second function with <kbd>FUNC</kbd> held.</p>
+<table><thead><tr><th>Knob</th><th>Turn</th><th>FUNC + turn</th></tr></thead><tbody>
+<tr><td>PITCH</td><td><b>Scale</b> of the pattern (also the keyboard's).</td><td><b>Root</b> with octave, a semitone a click.</td></tr>
+<tr><td>DECAY</td><td><b>TRIGS</b>, the trig count in the motif. 0 = your track as it was. Above 0 adds Euclid's trigs on free steps; below 0 thins the trigs you set by hand, spread evenly.</td><td><b>ROTATE</b> the motif: 0 up to its length minus one, stopping at both ends (ROTATE 3/8).</td></tr>
+<tr><td>COLOR</td><td><b>CLUMP</b>: the hits gather next to each other. On a full motif the neighbours take the same note.</td><td><b>MOTIF</b>: its length. AUTO takes a page (16 steps) on a long track; a shorter motif repeats inside the page.</td></tr>
+<tr><td>SHAPE</td><td><b>SEED</b>: picks a variant of all the random choices. The same value always gives the same result.</td><td><b>VARIATION</b>: the motif's repeats change a little (a note, an octave, a hit taken out, a ratchet), with a fill toward the end. The first repeat always stays as it is. No ratchets in ACID mode.</td></tr>
+<tr><td>SWEEP</td><td><b>OCTAVE</b>: hits jump octaves up or down.</td><td><b>OCT RANGE</b>: 1 to 5 octaves.</td></tr>
+<tr><td>CONTOUR</td><td><b>NOTE</b>: other scale degrees, the neighbours first. Below 0 the notes are pulled toward the root.</td><td><b>PROG</b>: a chord progression for the track (see below).</td></tr>
+<tr><td>DELAY</td><td><b>ACCENTS ±</b>. Above 0 <b>PAGE ACC</b>: so many accents spread over each page, so on a short motif they fall on other notes of each repeat. Below 0 <b>MOTIF ACC</b>: so many in the motif, each repeat alike. 0: none.</td><td><b>ACC ROTATE</b>: the accents move along the hits.</td></tr>
+<tr><td>REVERB</td><td><b>SLIDES ±</b>, notes held on into the next hit: <b>PAGE SLIDE</b> above 0, <b>MOTIF SLIDE</b> below, as ACCENTS.</td><td><b>SLIDE ROTATE</b>: the slides move along the hits.</td></tr>
+</tbody></table>
+<p>The popups count per page or per motif: PAGE ACC 3/12 is three accents out of the twelve hits a page has. Each page plays the same accents and slides. NOTE, ACCENTS and SLIDES stop at 0 on the way between their two sides; pause a moment and turn again to go past. The knobs with only a few settings (scale, PROG) take two clicks a setting, so they are easy to land on.</p>
+<p><b>Base velocity:</b> hit the track's pad and the hits take that velocity (the screen shows BASE VEL 64), at most 100, so a plain hit never counts as an accent. Accents are always 127. Until you play the pad, or after you play the TRIG keys, the hits keep their own velocity.</p>
+<p><b>PROG:</b> the pattern has one chord progression, so all the tracks that follow it change chord together. Each track chooses whether it follows; every track starts at OFF, so a hi-hat keeps its note. Turn PROG up from OFF and the track joins the pattern's progression; turn further to pick another for every track that follows; turn down past the first and the track leaves. The chords are spread over the pattern's length, and the first hit of each chord plays its root.</p>
+<p>The bottom row (LFO SPEED, VOLUME, SWING, CHANCE) is <a href="#remix">REMIX</a>, as with MACHINES outside Euclid. With <kbd>MACHINES</kbd> held all knobs are the sound's, as usual, except SWEEP, which is <a href="#basscut">Bass cut</a>.</p>
+
+<h3 id="eu-keys">Keys in Euclid</h3>
+<table><tbody>
+<tr><td><kbd>PUNCH</kbd></td><td><b>PRINT</b>: the track as it sounds now becomes the new starting point, <a href="#remix">REMIX</a> included. RETURN goes back to it.</td></tr>
+<tr><td><kbd>GATE</kbd></td><td><a href="#eu-acid">ACID mode</a> on or off (GATE lit while on).</td></tr>
+<tr><td><kbd>RETURN</kbd></td><td><b>RESET</b>: the track back to its starting point and the knobs to 0. Press again right after to leave Euclid.</td></tr>
+<tr><td><kbd>FUNC</kbd> + <kbd>RETURN</kbd></td><td>The pad menu, as usual. Euclid is left with the steps as they are (EUCLID SAVED); MACHINES + RECORD takes you back, the knobs as you left them.</td></tr>
+<tr><td>the pad</td><td><b>Base velocity</b> (above).</td></tr>
+<tr><td><kbd>RECORD</kbd> + <kbd>PLAY</kbd></td><td>Write head on or off (<a href="#eu-rec">live recording</a>).</td></tr>
+</tbody></table>
+<p>The steps, PAGE, PLAY, STOP, the pads, FUNC, TRACK, RETRIG, LEVEL and copy work as usual. Other keys only show the Euclid popup.</p>
+
+<h3 id="eu-rec">Live recording (write head)</h3>
+<p>With the write head on (<kbd>RECORD</kbd> + <kbd>PLAY</kbd>), your knob moves are written into the track step by step as the playhead passes, so each change lands where you played it. Stopped, nothing is written until it plays. With <a href="#remix">REMIX</a> on, the write head records the remix too, exactly as it plays; when you turn the write head off, REMIX's knobs go back to their start, since the remix is now in the track. When you're happy, press <kbd>PUNCH</kbd> (PRINT) to keep the take as the new starting point.</p>
+
+<h3 id="eu-acid">ACID mode</h3>
+<p>For 303 lines (best with the <a href="#acid">ACID</a> machine). Lengths become x.5 steps, so notes either stop at half a step or slide into the next, and velocity is either 80 or 120 (an accent), whatever the track's VEL. ACCENTS and SLIDES place them.</p>
+
+<h2 id="seq">Sequencer</h2>
+<h3 id="thin">THIN</h3>
+<p>Turn <a href="#remix">ROLL</a> (<kbd>MACHINES</kbd> + CHANCE) below 0 and the track thins out musically instead of randomly: the weakest trigs go first, in a fixed pattern for each value, fading between values (quieter, then every other pass, then every fourth). Every fourth pass gets a small fill in the last quarter. Slides go last, and a note that slid into a trig that is gone holds on and slides into the next one left, so a bass line stays connected. With TIED SYNTH and DRONE SYNTH some of the notes before a gap are held on to the next note left (a few with TIED, more the deeper you thin with DRONE), in whole steps (an ACID note still lets go half a step in, like a 303 tie). CHANCE itself is the stock random CHANCE, and works on top. The <b>Thin</b> row switches THIN off.</p>
+
+<h3 id="arp">Arpeggiator</h3>
+<div class="by">Arp from 18nelli18's Modded Cycles; recording and fixes by Rikard</div>
+<p>Hold notes on the TRIG keys while holding <kbd>RETRIG</kbd> (or with retrig latched on) and they play as an arpeggio at the retrig rate. A note you add joins without breaking the rhythm. One note and one octave is the stock retrig.</p>
+<table><tbody>
+<tr><td><kbd>FUNC</kbd> + <kbd>RETRIG</kbd></td><td>Menu with two extra rows: <b>Arp</b> (UP, DOWN, UPDN, RAND, PLAY, OFF) and <b>Oct</b> (1 to 4). Saved with the pattern.</td></tr>
+</tbody></table>
+<p>In live recording each arp note is written as its own trig with its length. A step that would come out much weaker than the rest is lifted, so an uneven hold doesn't leave a near-silent step.</p>
+
+<h3 id="newtrigs">Smart new trigs</h3>
+<p>A trig you add in GRID RECORDING gets the last note you played on the keys, and the velocity of what you played last: the pad's (or its pressure while held), or, after the keys, the track's VEL, as the keys play it. The note and the pad's velocity go in as locks on that step. The latest wins: if you then change note, velocity or length on a held trig by hand, the next new trig takes that. The track's own NOTE, VEL and LEN are not changed. A trig you take away and put back on the same step comes back as it was (its note, velocity and length), until you leave GRID RECORDING or change track or pattern. But if you play or set something after taking it away (a note on the keys, a pad hit, a note, velocity or length edited on a held trig), that value is what it comes back with; the values you didn't touch come back as they were.</p>
+
+<h3 id="erase">Live erase</h3>
+<p>In live recording, hold <kbd>RETURN</kbd> + <kbd>TRACK</kbd>: every step of the active track the playhead reaches is erased: trig, note, velocity, length, condition, micro timing and p-locks. It doesn't play either. Works like the stock RETURN + a knob, which erases only that knob's p-locks.</p>
+
+<h3 id="remix">REMIX</h3>
+<p>A live remix of any track, in the spirit of Future Retro's Revolution and 777: it changes the order the steps play in, not the steps. Another step of the bar plays in a step's place, with its trig, note, velocity, length and locks. Each bar is remixed the same way and its first step always stays, so a long pattern keeps its variations from bar to bar. The steps themselves are never changed.</p>
+<p>Four knobs on the bottom row, with <kbd>MACHINES</kbd> held (in <a href="#euclid">Euclid</a> without):</p>
+<table><thead><tr><th>Knob</th><th></th><th>What it does</th></tr></thead><tbody>
+<tr><td>LFO SPEED</td><td><b>VARIANT</b></td><td>16 settings, two clicks each: eight named ones, then SIMPLE, REPEAT, FILL and WEIRD, each as DRUM and SYNTH: the kind of roll and of remix (<a href="#variants">below</a>). Starts at TIGHT DRUM.</td></tr>
+<tr><td>VOLUME</td><td><b>RANGE</b> 1–4</td><td>Four clicks a setting. How far a reshuffled step is taken from: the neighbour, near, half the bar, the whole bar. In SIMPLE, REPEAT, FILL and WEIRD it chooses their speed, loop, bar or window instead; the popup says which. Starts at 3.</td></tr>
+<tr><td>SWING</td><td><b>REMIX</b> 0–15</td><td>How many of the bar's steps play another step. 0 = off.</td></tr>
+<tr><td>CHANCE</td><td><b>ROLL / THIN</b> −15–15</td><td>Right: one more rolling step per click. Empty steps play the nearest hit, the closest ones first; when there are none left, steps are doubled, so even a full track rolls. What the rolls sound like depends on VARIANT. Turned onto 0, it stops there while you keep turning; pause a moment and turn again to go past. Left: <a href="#thin">THIN</a>, the track thins out musically, the weakest hits first, 5 % per click down to −10 (half left), then steeper: at −15 only a hit or so is left. 0 = off.</td></tr>
+</tbody></table>
+<h4 id="variants">VARIANT</h4>
+<p>Sixteen settings. Each one remixes and rolls in its own way, so turning VARIANT with REMIX or ROLL halfway up changes what you hear, but about as much: the same REMIX or ROLL value changes about as many steps in every variant.</p>
+<table><thead><tr><th></th><th>DRUM</th><th>SYNTH</th></tr></thead><tbody>
+<tr><td>TIGHT</td><td>rolls next to the hits, as copied; the changed steps spread out</td><td>rolls on the empty steps; the changed steps spread out</td></tr>
+<tr><td>GHOST / TIED</td><td>ghost notes on the offbeats (40–55 %); changed steps in clumps of 2</td><td>THIN holds a few notes over its gaps; clumps of 2</td></tr>
+<tr><td>CLAVE / DRONE</td><td>the syncopations of a clave (3-3-2), a crescendo into the next hit; clumps of 3</td><td>THIN holds more notes the deeper you thin; clumps of 3</td></tr>
+<tr><td>BREAK / STUCK</td><td>anywhere, soft and medium by turns, like a chopped break; clumps of 5 repeating one step</td><td>clumps of 5 repeating one step, like a record that sticks</td></tr>
+</tbody></table>
+<p>In SIMPLE, REPEAT and FILL, REMIX changes the end of the bar first and leaves its start as written:</p>
+<table><thead><tr><th></th><th>DRUM</th><th>SYNTH</th></tr></thead><tbody>
+<tr><td>SIMPLE</td><td>the end of the bar repeats what came just before it: RANGE 1 one step back (a stutter), 2 two, 3 a beat, 4 half a bar</td><td>the end of the bar plays the bar at HALF, QUARTER, DOUBLE or TRIPLE speed (RANGE)</td></tr>
+<tr><td>REPEAT</td><td><b>LOOP</b>: the bar becomes a loop of half a page, a quarter, 2 steps or 1 (RANGE; 16 steps: 8, 4, 2, 1)</td><td><b>BEAT</b>: one beat of the bar, the one RANGE picks, played over and over</td></tr>
+<tr><td>FILL</td><td>on every page, every 2nd, 4th or 8th (RANGE: 1ST to 8TH BAR): the gaps at the end fill with the nearest hit, getting louder, and steps that already had a trig become trills</td><td>on the same pages: a run back through the bar's notes, louder toward the end, sliding into an accented last note</td></tr>
+<tr><td>WEIRD</td><td>steps play backwards inside windows of 2, 4, 8 or 16 steps (RANGE)</td><td>the halves of a window swap places, or (RANGE 4) the bar moves a beat</td></tr>
+</tbody></table>
+<p>In a pattern of two bars or more, LOOP and BEAT leave the last steps of the last bar as written, a turnaround.</p>
+<p>The DRUM and SYNTH sides differ in ROLL's amount, slides and retrigs:</p>
+
+<table><thead><tr><th></th><th>DRUM</th><th>SYNTH</th></tr></thead><tbody>
+<tr><td>ROLL</td><td>one more step per click, then doubles; where first: TIGHT next to the hits, GHOST the offbeats, CLAVE the syncopations, BREAK anywhere</td><td>1–8 a growing share of the empty steps (all at 8), 9–15 doubles</td></tr>
+<tr><td>Slides while it rolls</td><td>none: every step triggers</td><td>kept, until ROLL is high: then every note is its own sixteenth (TIGHT from 10, TIED from 11, DRONE from 12, STUCK from 13); a rolled note is never an accent</td></tr>
+<tr><td>THIN</td><td>removes hits</td><td>removes notes; TIED holds a few of the ones before over the gap, DRONE more the deeper you thin (legato, ACID ties kept); TIGHT and STUCK none</td></tr>
+<tr><td>Retrigs</td><td>more and more steps at 1/32, all at 15: TIGHT from ROLL 10, GHOST from 9, CLAVE from 8, BREAK from 7; each retrig short enough to stop before the next, so they never slide on ACID</td><td>none</td></tr>
+<tr><td>Velocity of the added hits</td><td>TIGHT as copied; GHOST ghost notes (40–55 %); CLAVE a crescendo into the next hit; BREAK soft and medium by turns</td><td>as copied</td></tr>
+</tbody></table>
+<p>REMIX and ROLL at 0: the track plays as written. The same settings always give the same result. Everything is saved with the pattern, so SAVE, the temporary save and reloading a pattern keep it.</p>
+<p>Hold <kbd>TRACK</kbd> as well to change every track Control All moves; tracks taken out with Control All Config stay as they are.</p>
+<p>Found something good in <a href="#euclid">Euclid</a>? <kbd>PUNCH</kbd> (PRINT) writes the track exactly as it plays: remix, rolls, retrigs and lengths, and sets the REMIX knobs back to their start; THIN stays. Euclid keeps working on the printed track, so its knobs add to what is there. In Euclid the remix always works on what Euclid makes, live recording included.</p>
+<p>MIDI: on each track's own channel, VARIANT, RANGE, REMIX and ROLL go out and come in as CC 40, 41, 42 and 43 (0–127 spread over the knob's range; for ROLL 64 is 0), so a DAW can record and play it back.</p>
+
+<h3 id="multisel">Multi-select</h3>
+<p>Hold a step and tap other steps: they join the held one. Turn a knob or set a lock and all of them change together.</p>
+
+<h3 id="merge">Merge tracks</h3>
+<p>Stand on the track you want to keep, hold <kbd>PAGE</kbd> and press the pad of another track; the page doesn't turn. Its trigs are copied into your track wherever your track has no trig, with their notes, velocities, lengths, conditions and p-locks, and each one plays the other track's sound through a sound lock, just as if you had preset-locked it. Your own trigs stay where they are. The other track isn't changed, so mute or clear it yourself afterwards. The screen says how many trigs came, for example MERGED T5: 7 TRIGS.</p>
+<p>On the Model:Samples the other track's sample and settings come along as p-locks on the merged trigs instead. On the Cycles the sound goes into the pattern's lock memory, which holds 64 sounds. If it is full, the screen says Lock mem full! and nothing changes. There is no undo, but reloading the pattern (<kbd>FUNC</kbd> + <kbd>PATTERN</kbd>) brings back the last saved version.</p>
+<h3 id="double">Double length</h3>
+<p><kbd>MACHINES</kbd> + <kbd>PAGE</kbd> doubles the pattern's length and copies steps 1–L to L+1–2L with all trigs, locks and p-locks. In TRK scale mode only the active track doubles. At most 64 steps; a popup says what happened.</p>
+<p><kbd>TRACK</kbd> + <kbd>PAGE</kbd> is the stock FILL latch, as before.</p>
+
+<h3 id="preview">Trig preview</h3>
+<div class="by">By drumkilla</div>
+<p>With the sequencer stopped or paused, hold a step and press <kbd>PAGE</kbd>: the step sounds with its note, length, p-locks and sound lock, even through a muted track or a trig condition. The page doesn't turn and the trig isn't erased.</p>
+
+<h2 id="sound">Sound</h2>
+<h3 id="basscut">Bass cut</h3>
+<p><kbd>MACHINES</kbd> + SWEEP (CUTOFF on the Model:Samples) sets a low cut on the active track: OFF, 50, 75, 100, 140, 200, 300 or 450 Hz (6 dB per octave), two clicks a setting. Two tracks per pattern at most. It works in Euclid too. It cuts the track's whole sound, so the filter stays free for the sound itself. Saved with the pattern, per track. It only uses the processor when it's on.</p>
+
+<h3 id="acid">ACID <span class="only">Cycles</span></h3>
+<p>A 303 bass voice (Open303's sound) tuned against a real x0xb0x.</p>
+<table><tbody>
+<tr><td>DECAY</td><td>Filter envelope, 60 ms to 2 s</td></tr>
+<tr><td>COLOR</td><td>Env mod</td></tr>
+<tr><td>SHAPE</td><td>Accent amount</td></tr>
+<tr><td>SWEEP</td><td>Cutoff, 161 Hz to 2.6 kHz</td></tr>
+<tr><td>CONTOUR</td><td>Resonance</td></tr>
+<tr><td>PUNCH</td><td>Saw or square</td></tr>
+<tr><td>VOL + DIST</td><td>Drive</td></tr>
+</tbody></table>
+<p>Like a real 303, velocity never changes the volume: above 100 it's an accent, and accents in a row build up. Note length sets the gate; a note that reaches the next one slides into it. Use Euclid's <a href="#eu-acid">ACID mode</a> to keep every line a true 303 line. The envelope's knobs sit in the top row after DECAY, cutoff and resonance in the row below; an ACID sound saved with an earlier build has its four knobs in the old places, so set them again.</p>
+
+<h3 id="audition">Browser audition <span class="only">Samples</span></h3>
+<p>While you browse samples, hold the pad on a sample: the sequencer's trigs on the active track play that sample too, so you hear it in the groove. Release the pad and the track plays its own sound again; move to the next sample and hold the pad again. Nothing is kept until you confirm. Switch it off with the <b>Audition</b> row.</p>
+<p>The sample only plays while the pad is held because the Model:Samples fetches a sample from the +Drive when you press the pad, not when you move the cursor. Fetching every sample you scroll past would load files from the +Drive all the time, so this stays as it is.</p>
+
+<h2 id="duck">Sidechain duck</h2>
+<p>When the source track plays a trig, every other track with a duck depth dips, stays down and comes back: the pumping of a sidechain compressor, driven by the trigs. The delay and reverb returns can dip too, each with its own depth. It costs no processor time while nothing is ducking.</p>
+<p>Hold <kbd>PATTERN</kbd> and turn:</p>
+<table><tbody>
+<tr><td>PITCH</td><td>Source: OFF, T1–T6, or EXT 1–16 (a MIDI note on that channel)</td></tr>
+<tr><td>COLOR</td><td>Depth of the selected track (0 = not ducked). 64 cuts fully; 127 keeps the cut longer.</td></tr>
+<tr><td>SWEEP</td><td>Attack, 2–160 ms</td></tr>
+<tr><td>SHAPE</td><td>Hold, 0–300 ms</td></tr>
+<tr><td>DECAY</td><td>Release, 10 ms–2 s</td></tr>
+<tr><td>DLY TIME</td><td>Depth on the delay return</td></tr>
+<tr><td>REV SIZE</td><td>Depth on the reverb return</td></tr>
+</tbody></table>
+<p>All duck settings are saved with the pattern. With EXT you can duck both machines from the same MIDI note, for example a kick from a drum machine or a computer; that note is not played.</p>
+
+<h2 id="tracks">Tracks</h2>
+<h3 id="silent">Quick track select</h3>
+<p>A pad press selects its track without playing it, so you can change track mid-groove without an extra hit. <kbd>TRACK</kbd> + pad selects and plays. Works in the preset browser too. Toggle with <kbd>SETTINGS</kbd> + <kbd>STOP</kbd> or the <b>Quick</b> row.</p>
+<h3 id="cac">Control All Config</h3>
+<div class="by">By durchgemacht</div>
+<p><kbd>TRACK</kbd> + <kbd>TRIG 1–6</kbd> takes a track out of Control All (TRACK + a knob) or puts it back. With TRACK held, TRIG 1–6 light for the tracks that follow. The active track always follows. Not kept after power-off.</p>
+
+<h2 id="midi">MIDI</h2>
+<table><tbody>
+<tr><td>Fine MIDI</td><td>PITCH and LFO speed go out as 14-bit NRPN (PITCH is NRPN 1:8) instead of a 7-bit CC, so pitch sweeps recorded in a DAW play back smooth. Incoming NRPN always works at full resolution. Switch it with the <b>FineMIDI</b> row in SETTINGS.</td></tr>
+<tr><td>Control All MIDI</td><td>TRACK + a knob sends each moved track's CC on its own channel, as if each knob were turned by hand.</td></tr>
+<tr><td>Clean PC</td><td>Every pattern change, from the keys, PROG CH or a chain, reloads the pattern as it was saved, without a popup. Turn it on with the <b>Clean PC</b> row in SETTINGS.</td></tr>
+<tr><td>CC 119</td><td>On the PROG CH IN channel: 64–127 reloads the pattern from the saved project, 0–63 from the temporary save. A reload on the machine (FUNC + PATTERN, or hold PATTERN and YES) sends it the same way: 0 from the temporary save, 127 from the project, so a DAW can record it and play it back. A reload that came in by MIDI is not sent back.</td></tr>
+<tr><td>CC 40–43 (REMIX)</td><td>The <a href="#remix">REMIX</a> knobs: VARIANT, RANGE, REMIX, ROLL, in and out, on each track's own channel.</td></tr>
+<tr><td>CC 118 (FILL)</td><td>FILL on (64–127) or off (0–63) from outside. Pressing FILL on the machine sends CC 118 127 / 0, so fills can be recorded in a DAW.</td></tr>
+<tr><td>MIDI Stop</td><td>A received Stop really stops the sequencer, like the STOP key, instead of pausing it.</td></tr>
+<tr><td>MIDI out on</td><td>New pattern tracks (a new project, a cleared pattern) start with <b>MOut</b> on in the track menu (FUNC + TRACK), so every track sends MIDI without switching it on one by one. Saved patterns keep their setting.</td></tr>
+</tbody></table>
+
+<h2 id="other">Other fixes</h2>
+<ul>
+<li>Trigless trigs are shown dimmed on the step keys (djd_oz).</li>
+<li>After PATTERN + a knob, the pattern selection no longer gets stuck when you let go.</li>
+<li>A held combo does one thing per press; the key's repeat doesn't trigger it again.</li>
+<li>Nothing Re:Model adds is heavier on the processor than the stock machines.</li>
+</ul>
+
+<h2 id="credits">Credits</h2>
+<p>Re:Model is made by Rikard. The Model:Cycles version is built on <a href="https://nicolai-creates.github.io/model27/">model27</a> by durchgemacht, which grew out of 18nelli18's <a href="https://18nelli18.github.io/Modded-Cycles/">Modded Cycles</a>. Included work by others: the arpeggiator (18nelli18), trig preview (drumkilla), dimmed trigless trigs (djd_oz), Control All Config, Transpose, the track filter slot and the CPU page (durchgemacht), ACID's sound (Open303, Robin Schmidt). Licenses are in the repository.</p>
+<p>Not affiliated with or endorsed by Elektron.</p>
+</main>
+</div>
+</body>
+</html>
